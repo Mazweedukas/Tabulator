@@ -11,8 +11,13 @@ body {
     gap: 10px;
 }
 
+#timer {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
 button {
     height: 40px;
     font-size: 16px;
-    cursor: pointer;
 }

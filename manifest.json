@@ -1,38 +1,17 @@
 {
-  "description": "Adds a browser action icon to the toolbar. Click the button to choose a beast. The active tab's body content is then replaced with a picture of the chosen beast. See https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Examples#beastify",
   "manifest_version": 3,
-  "name": "Beastify",
+  "name": "URL Rotator",
   "version": "1.0",
-  "homepage_url": "https://github.com/mdn/webextensions-examples/tree/master/beastify",
-  "icons": {
-    "48": "icons/beasts-48.png"
-  },
-  "permissions": ["activeTab", "scripting"],
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "beastify@mozilla.org",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
-    }
-  },
+
+  "permissions": [
+    "tabs"
+  ],
+
   "action": {
-    "default_icon": "icons/beasts-32.png",
-    "theme_icons": [
-      {
-        "light": "icons/beasts-32-light.png",
-        "dark": "icons/beasts-32.png",
-        "size": 32
-      }
-    ],
-    "default_title": "Beastify",
-    "default_popup": "popup/choose_beast.html"
+    "default_popup": "popup.html"
   },
 
-  "web_accessible_resources": [
-    {
-      "resources": ["beasts/*.jpg"],
-      "matches": ["*://*/*"]
-    }
-  ]
+  "background": {
+    "scripts": ["background.js"]
+  }
 }

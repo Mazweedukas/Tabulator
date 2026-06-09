@@ -8,17 +8,31 @@ const TIMER_MS = 60_000;
 
 let currentIndex = 0;
 let currentTabId = null;
-let timerId = null;
+let timeoutId = null;
 let running = false;
+
+let endTime = null;
 
 browser.runtime.onMessage.addListener((message) => {
 
-    if (message.action === "start") {
-        startSequence();
-    }
+    switch (message.action) {
 
-    if (message.action === "reset") {
-        resetSequence();
+        case "start":
+            startSequence();
+            break;
+
+        case "reset":
+            resetSequence();
+            break;
+
+        case "status":
+            return Promise.resolve({
+                running,
+                currentIndex,
+                remainingMs: endTime
+                    ? Math.max(0, endTime - Date.now())
+                    : 0
+            });
     }
 });
 
@@ -38,6 +52,7 @@ async function openCurrentUrl() {
 
     if (currentIndex >= URLS.length) {
         running = false;
+        endTime = null;
         return;
     }
 
@@ -47,15 +62,13 @@ async function openCurrentUrl() {
 
     currentTabId = tab.id;
 
-    timerId = setTimeout(async () => {
+    endTime = Date.now() + TIMER_MS;
 
-        if (currentTabId !== null) {
-            try {
-                await browser.tabs.remove(currentTabId);
-            } catch {
-                // tab already closed
-            }
-        }
+    timeoutId = setTimeout(async () => {
+
+        try {
+            await browser.tabs.remove(currentTabId);
+        } catch {}
 
         currentIndex++;
 
@@ -68,14 +81,13 @@ function resetSequence() {
 
     running = false;
     currentIndex = 0;
+    endTime = null;
 
-    if (timerId) {
-        clearTimeout(timerId);
-        timerId = null;
+    if (timeoutId) {
+        clearTimeout(timeoutId);
     }
 
     if (currentTabId) {
         browser.tabs.remove(currentTabId).catch(() => {});
-        currentTabId = null;
     }
 }
