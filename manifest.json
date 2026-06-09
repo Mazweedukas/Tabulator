@@ -1,27 +1,38 @@
 {
+  "description": "Adds a browser action icon to the toolbar. Click the button to choose a beast. The active tab's body content is then replaced with a picture of the chosen beast. See https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Examples#beastify",
   "manifest_version": 3,
-  "name": "Borderify",
+  "name": "Beastify",
   "version": "1.0",
-
-  "description": "Adds a red border to all webpages matching mozilla.org.",
-
+  "homepage_url": "https://github.com/mdn/webextensions-examples/tree/master/beastify",
   "icons": {
-    "48": "icons/border-48.png"
+    "48": "icons/beasts-48.png"
   },
-
+  "permissions": ["activeTab", "scripting"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "borderify@mozilla.org",
+      "id": "beastify@mozilla.org",
       "data_collection_permissions": {
         "required": ["none"]
       }
     }
   },
+  "action": {
+    "default_icon": "icons/beasts-32.png",
+    "theme_icons": [
+      {
+        "light": "icons/beasts-32-light.png",
+        "dark": "icons/beasts-32.png",
+        "size": 32
+      }
+    ],
+    "default_title": "Beastify",
+    "default_popup": "popup/choose_beast.html"
+  },
 
-  "content_scripts": [
+  "web_accessible_resources": [
     {
-      "matches": ["*://*.mozilla.org/*"],
-      "js": ["borderify.js"]
+      "resources": ["beasts/*.jpg"],
+      "matches": ["*://*/*"]
     }
   ]
 }
